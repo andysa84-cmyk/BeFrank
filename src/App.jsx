@@ -1031,20 +1031,14 @@ function ActivationFlow({ onDone }) {
 
             {/* Slider */}
             <div style={{ padding: "8px 4px 20px" }}>
-              <style>{`
-                .jr-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; outline: none; cursor: pointer; }
-                .jr-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 24px; height: 24px; border-radius: 50%; background: ${B.blue}; cursor: pointer; box-shadow: 0 2px 6px rgba(0,153,204,0.4); }
-                .jr-slider::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: ${B.blue}; cursor: pointer; border: none; }
-              `}</style>
               <input
                 type="range"
-                className="jr-slider"
                 min={10}
                 max={sliderMax}
                 step={10}
                 value={sliderVal || 10}
                 onChange={e => { setContribution("custom"); setCustomAmount(e.target.value); }}
-                style={{ background: `linear-gradient(to right, ${B.blue} ${((sliderVal / sliderMax) * 100)}%, ${B.gray200} ${((sliderVal / sliderMax) * 100)}%)` }}
+                style={{ width: "100%", height: 6, borderRadius: 3, outline: "none", cursor: "pointer", accentColor: B.blue, background: `linear-gradient(to right, ${B.blue} ${((sliderVal / sliderMax) * 100)}%, ${B.gray200} ${((sliderVal / sliderMax) * 100)}%)` }}
               />
               <div style={{ display: "flex", justifyContent: "space-between", marginTop: 4 }}>
                 <span style={{ fontSize: 11, color: B.textSub }}>€ 10,-</span>
